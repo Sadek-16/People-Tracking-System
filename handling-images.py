@@ -1,0 +1,1 @@
+#our goal is to handle images in this script (for now)
