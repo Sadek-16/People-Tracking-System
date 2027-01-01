@@ -1,4 +1,4 @@
-\# Experiment 002 · How the code can independently rescale images
+# Experiment 002 · How the code can independently rescale images
 
 
 
