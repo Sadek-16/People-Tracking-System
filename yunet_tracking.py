@@ -1,5 +1,4 @@
-import cv2 as cv, numpy as np
-import sys, math
+import cv2 as cv
 
 while True:
     chosen_image = input("Choose an image: ")
@@ -45,7 +44,10 @@ if faces is not None:
     for face in faces:
         x, y, face_width, face_height = face[:4].astype(int)
 
-        cv.circle(image, (x+5, y+7), int((face_width + face_height)/2), (255, 255, 0), 2)
+        center = (x + face_width // 2, y + face_height // 2)
+        radius = (face_width + face_height) // 4
+        
+        cv.circle(image, center, radius, (255, 255, 0), 2)
 
         confidence = face[14]
         confidence *= 100
