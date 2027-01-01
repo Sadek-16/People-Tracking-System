@@ -1,10 +1,5 @@
 import cv2 as cv, numpy as np
-import sys
-
-
-# width: 474 / height: 556
-
-import cv2 as cv
+import sys, math
 
 while True:
     chosen_image = input("Choose an image: ")
@@ -13,10 +8,24 @@ while True:
 
     if image is not None:
         break
-
     print("Invalid image! Please try again.")
 
 print("Image loaded successfully!")
+
+answer = set(['y', 'Y', 'N', 'n'])
+
+while True:
+    resize_bool = (input("Do you want to resize the image? [Y/N]: "))
+
+    if (resize_bool.lower() in answer):
+        break
+if(resize_bool.lower() == 'y'):
+    while True:
+        i = input("By what factor do you want to scale the image? ")
+        i = float(i)
+        if (type(i) in (int, float)) and i>0:
+            image = cv.resize(image, None, fx=i, fy=i)
+            break
 
 h, w = image.shape[:2]
 
@@ -25,7 +34,7 @@ my_detector = cv.FaceDetectorYN.create(
     model="Models/yunet_model.onnx",
     config="",
     input_size=(w, h),
-    score_threshold=0.5,
+    score_threshold=0.8,
     nms_threshold=0.5,
     top_k=5000
 )
